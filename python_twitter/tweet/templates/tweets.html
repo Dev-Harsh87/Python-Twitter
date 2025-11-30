@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block page_title %}
+Tweets Page
+{% endblock %}
+
+{% block page_content %}
+
+<div class="bg-gray-900 py-24 sm:py-32">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+
+    <!-- Header Section -->
+    <div class="mt-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+
+      <!-- Left: Page Title -->
+      <div>
+        <h1 class="text-3xl font-bold text-white">Tweets</h1>
+        <p class="mt-1 text-gray-400">Browse all tweets or share your own thoughts.</p>
+      </div>
+
+      <!-- Right: Actions -->
+      <div class="flex flex-col sm:flex-row gap-4">
+
+        <!-- Search Bar -->
+        <div class="relative">
+          <input
+            type="text"
+            placeholder="Search tweets..."
+            class="w-full sm:w-64 px-4 py-2 rounded-xl bg-gray-800 text-gray-200 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+          <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">🔍</span>
+        </div>
+
+    
+
+        <!-- Create Tweet -->
+        <a
+          href="{% url 'create_tweet' %}"
+          class="px-6 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-medium shadow-lg transition"
+        >
+          Create Tweet
+        </a>
+      </div>
+    </div>
+
+    <!-- Tweet Grid -->
+    <div
+      class="mx-auto mt-10 grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 border-t border-gray-700 pt-10 
+             sm:mt-16 sm:pt-16 lg:mx-0 lg:max-w-none lg:grid-cols-3"
+    >
+      {% for tweet in tweets %}
+
+      <!-- Tweet Card -->
+      <a href="{% url 'tweet_detail' tweet.id %}">
+        <article
+          class="bg-gray-800/40 backdrop-blur-sm rounded-2xl p-5 shadow-sm hover:shadow-xl 
+                 hover:bg-gray-800/60 transition-all duration-300 flex flex-col justify-between"
+        >
+
+          <!-- Tweet Image -->
+          {% if tweet.image %}
+          <div class="w-full h-48 overflow-hidden rounded-xl">
+            <img
+              src="{{ tweet.image.url }}"
+              alt="Tweet Image"
+              class="w-full h-full object-cover hover:scale-105 transition duration-300"
+            />
+          </div>
+          {% else %}
+          <div
+            class="w-full h-48 rounded-xl bg-gradient-to-br from-gray-700 via-gray-800 to-gray-900 
+                   flex items-center justify-center shadow-inner"
+          >
+            <div class="flex flex-col items-center text-gray-300">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-12 w-12 opacity-70"
+                fill="none" viewBox="0 0 24 24" stroke="currentColor"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                  d="M3 16.5V7.125C3 6.504 3.504 6 4.125 6h15.75c.621 0 1.125.504 1.125 1.125v9.375M3 16.5l4.5-4.5 4.5 4.5M21 16.5l-4.5-4.5-4.5 4.5M3 16.5v1.875C3 19.496 3.504 20 4.125 20h15.75c.621 0 1.125-.504 1.125-1.125V16.5"/>
+              </svg>
+              <p class="text-xs mt-2 text-gray-400">No image uploaded</p>
+            </div>
+          </div>
+          {% endif %}
+
+          <!-- Content Section -->
+          <div class="mt-4 grow">
+
+            <!-- Meta -->
+            <div class="flex items-center gap-x-4 text-xs">
+              <time class="text-gray-400">{{ tweet.created_at|date:"d M, Y" }}</time>
+              <span class="rounded-full bg-gray-700 px-3 py-1.5 text-gray-300 font-medium">
+                {{ tweet.topic|default:"General" }}
+              </span>
+            </div>
+
+            <!-- Title -->
+            <h3 class="mt-3 text-xl font-semibold text-white hover:text-indigo-300 transition">
+              {{ tweet.title }}
+            </h3>
+
+            <!-- Content -->
+            <p class="mt-3 text-sm text-gray-400 line-clamp-3">
+              {{ tweet.content }}
+            </p>
+          </div>
+
+          <!-- Footer / User -->
+          <div class="mt-6 flex items-center gap-x-4">
+            <img
+              src="https://ui-avatars.com/api/?name={{ tweet.user.username }}"
+              class="w-10 h-10 rounded-full bg-gray-700" alt="Avatar"
+            />
+
+            <div class="text-sm">
+              <p class="font-semibold text-white">{{ tweet.user.username }}</p>
+              <p class="text-gray-400">Posted {{ tweet.created_at|timesince }} ago</p>
+            </div>
+          </div>
+
+        </article>
+      </a>
+
+      {% endfor %}
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

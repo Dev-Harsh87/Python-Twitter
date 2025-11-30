@@ -1,0 +1,98 @@
+{% extends "base.html" %} {% block page_title %}Register{% endblock %} 
+{% block page_content %}
+
+<div class="bg-gray-900 py-24 sm:py-32 relative">
+  <!-- Background Blur -->
+  <div
+    aria-hidden="true"
+    class="absolute inset-x-0 -top-40 -z-10 transform-gpu overflow-hidden blur-3xl sm:-top-80"
+  >
+    <div
+      style="
+        clip-path: polygon(
+          74.1% 44.1%,
+          100% 61.6%,
+          97.5% 26.9%,
+          85.5% 0.1%,
+          80.7% 2%,
+          72.5% 32.5%,
+          60.2% 62.4%,
+          52.4% 68.1%,
+          47.5% 58.3%,
+          45.2% 34.5%,
+          27.5% 76.7%,
+          0.1% 64.9%,
+          17.9% 100%,
+          27.6% 76.8%,
+          76.1% 97.7%,
+          74.1% 44.1%
+        );
+      "
+      class="relative left-1/2 -z-10 aspect-1155/678 w-144.5 -translate-x-1/2 rotate-30 bg-gradient-to-tr from-[#ff80b5] to-[#9089fc] opacity-20"
+    ></div>
+  </div>
+
+  <div class="mx-auto max-w-xl text-center">
+    <h2 class="text-4xl font-semibold text-white sm:text-5xl">Register</h2>
+    <p class="mt-2 text-lg text-gray-400">Create your account and join us.</p>
+  </div>
+
+  <form method="POST" class="mx-auto mt-16 max-w-xl sm:mt-20">
+    {% csrf_token %}
+    <div class="space-y-6">
+      <!-- Username -->
+      <div>
+        <label class="block text-sm font-semibold text-white">Username</label>
+        {{ form.username }}
+         {% if form.username.errors %}
+        <p class="text-red-400 text-sm mt-1">{{ form.username.errors }}</p>
+        {% endif %}
+      </div>
+
+      <!-- Email -->
+      <div>
+        <label class="block text-sm font-semibold text-white">Email</label>
+        {{ form.email }} {% if form.email.errors %}
+        <p class="text-red-400 text-sm mt-1">{{ form.email.errors }}</p>
+        {% endif %}
+          
+      </div>
+
+      <!-- Password -->
+      <div>
+        <label class="block text-sm font-semibold text-white">Password</label>
+       {{ form.password1 }} {% if form.password1.errors %}
+        <p class="text-red-400 text-sm mt-1">{{ form.password1.errors }}</p>
+        {% endif %}
+      </div>
+
+      <!-- Confirm Password -->
+      <div>
+        <label class="block text-sm font-semibold text-white"
+          >Confirm Password</label
+        >
+        {{ form.password2 }} {% if form.password2.errors %}
+        <p class="text-red-400 text-sm mt-1">{{ form.password2.errors }}</p>
+        {% endif %}
+          
+      </div>
+
+      <!-- Submit -->
+      <button
+        type="submit"
+        class="block w-full rounded-md bg-indigo-500 px-3.5 py-2.5 text-center text-sm font-semibold text-white shadow hover:bg-indigo-400"
+      >
+        Register
+      </button>
+
+      <p class="text-center text-gray-400 text-sm">
+        Already have an account?
+        <a href="{% url 'login' %}" class="text-indigo-400 font-semibold"
+          >Login</a
+        >
+      </p>
+    </div>
+  </form>
+</div>
+
+{% endblock %}
